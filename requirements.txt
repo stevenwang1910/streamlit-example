@@ -1,3 +1,14 @@
-altair
+# 核心依赖
 pandas
+numpy
+scikit-learn
 streamlit
+plotly
+altair
+joblib
+python-dotenv
+
+# 可选依赖
+matplotlib
+seaborn
+pytest
