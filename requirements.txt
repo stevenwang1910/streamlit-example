@@ -1,3 +1,7 @@
 altair
 pandas
 streamlit
+seaborn
+matplotlib
+scikit-learn
+joblib
