@@ -1,3 +1,8 @@
 altair
 pandas
 streamlit
+textblob
+vaderSentiment
+scikit-learn
+numpy
+nltk
