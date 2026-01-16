@@ -23,15 +23,10 @@ def has_changes():
     status = run("git status --porcelain", check=False)
     return bool(status)
 
-def detect_base_branch():
-    """自动检测 main 或 master"""
-    branches = run("git branch -a")
-    if "main" in branches:
-        return "main"
-    elif "master" in branches:
-        return "master"
-    else:
-        raise RuntimeError("未检测到 main 或 master 分支")
+def get_current_branch():
+    """获取当前所在分支"""
+    branch = run("git rev-parse --abbrev-ref HEAD")
+    return branch
 
 def get_next_t_branch():
     """获取下一个可用的 t 分支编号"""
@@ -68,10 +63,10 @@ def simple_git_workflow(pr_title, commit_msg):
     """
     print("开始执行 Git 工作流程...")
     
-    # 获取下一个分支名称和基础分支
+    # 获取下一个分支名称和当前分支
     new_branch = get_next_t_branch()
-    base_branch = detect_base_branch()
-    print(f"检测到基础分支: {base_branch}")
+    base_branch = get_current_branch()
+    print(f"当前分支: {base_branch}")
     
     result = {
         'branch_name': new_branch,
@@ -121,6 +116,7 @@ def simple_git_workflow(pr_title, commit_msg):
                     print("PR 创建成功，但无法获取链接")
             except RuntimeError:
                 print("PR 创建失败，可能原因: 无新提交或 PR 已存在")
+                print(f"请手动创建 PR: https://github.com/stevenwang1910/streamlit-example/compare/{base_branch}...{new_branch}?expand=1")
         else:
             print("没有检测到新的改动，跳过 commit 和 push。")
         
